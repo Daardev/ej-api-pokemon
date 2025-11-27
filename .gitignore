@@ -1,0 +1,25 @@
+# Archivos temporales y de desarrollo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Node modules (si usas npm en el futuro)
+node_modules/
+
+# Archivos del sistema
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de backup
+*.bak
+*.backup
+index.html.backup

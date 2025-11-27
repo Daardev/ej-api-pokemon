@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación JavaScript - PokéAPI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-book-open"></i> Documentación JavaScript</h1>
+      <p>Aprende a trabajar con APIs y manipular el DOM</p>
+    </div>
+
+    <!-- EXPLICACIÓN PASO A PASO CONTENT -->
+    <div class="content active" id="explicacion">
+      
+      <div class="summary-box">
+        <h2><i class="fas fa-code"></i> Código completo que vamos a explicar</h2>
+        <p>Este es el código que analizaremos paso a paso:</p>
+        <pre><code>const app = document.querySelector('.app');
+
+async function obtenerData() {
+  const apiUrl = 'https://pokeapi.co/api/v2/pokemon/';
+  
+  try {
+    const respuesta = await fetch(apiUrl);
+    const resultado = await respuesta.json();
+    const data = resultado.results;
+
+    const detalles = await Promise.all(
+      data.map(async (p) => {
+        const res = await fetch(p.url);
+        return res.json();
+      })
+    );
+
+    app.innerHTML = detalles.map(pokemon => `
+      &lt;div&gt;
+        &lt;h2&gt;${pokemon.name}&lt;/h2&gt;
+        &lt;img src="${pokemon.sprites.front_default}"&gt;
+      &lt;/div&gt;
+    `).join('');
+
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+obtenerData();</code></pre>
+      </div>
+
+      <div class="step" id="step-1" data-keywords="queryselector seleccionar dom elemento app contenedor const variable">
+        <h2>
+          <span class="step-number">1</span>
+          Seleccionar el contenedor del DOM
+        </h2>
+        <pre><code>const app = document.querySelector('.app');</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>const</code></h3>
+          <p><strong>Qué es:</strong> Declara una variable cuyo identificador no se puede reasignar.</p>
+          <p><strong>Sintaxis:</strong> <code>const nombre = valor;</code></p>
+          
+          <h3><i class="fas fa-book-open"></i> <code>document.querySelector()</code></h3>
+          <p><strong>Qué es:</strong> Selecciona un elemento del DOM usando un selector CSS.</p>
+          <p><strong>Sintaxis:</strong> <code>document.querySelector('selector')</code></p>
+          <p><strong>Ejemplos:</strong></p>
+          <pre><code>const app = document.querySelector('.app');   // clase
+const titulo = document.querySelector('h1');  // etiqueta
+const boton = document.querySelector('#btn'); // id</code></pre>
+        </div>
+
+        <div class="explanation">
+          Creamos una <strong>constante</strong> llamada <code>app</code> y con <code>document.querySelector()</code> seleccionamos el elemento HTML que tiene la <strong>clase</strong> <code>.app</code>. Este será el contenedor donde mostraremos los pokémon.
+        </div>
+      </div>
+
+      <div class="step" id="step-2" data-keywords="async funcion asincrona obtener data promesa await">
+        <h2>
+          <span class="step-number">2</span>
+          Crear una función asíncrona
+        </h2>
+        <pre><code>async function obtenerData() {</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>async</code></h3>
+          <p><strong>Qué es:</strong> Convierte una función en asíncrona y permite usar <code>await</code> dentro.</p>
+          <p><strong>Sintaxis:</strong></p>
+          <pre><code>async function nombreFuncion() {
+  // código asíncrono
+}</code></pre>
+        </div>
+
+        <div class="explanation">
+          Creamos una función llamada <code>obtenerData()</code> y la marcamos como <strong>async</strong> (asíncrona). Esto nos permite usar <code>await</code> dentro de ella para esperar respuestas de la API sin bloquear el código.
+        </div>
+      </div>
+
+      <div class="step" id="step-3" data-keywords="url api const variable pokeapi">
+        <h2>
+          <span class="step-number">3</span>
+          Definir la URL de la API
+        </h2>
+        <pre><code>const apiUrl = 'https://pokeapi.co/api/v2/pokemon/';</code></pre>
+        <div class="explanation">
+          Creamos una <strong>constante</strong> <code>apiUrl</code> que contiene la dirección (URL) de la API de Pokémon. Esta URL nos dará una lista de pokémon.
+        </div>
+      </div>
+
+      <div class="step" id="step-4" data-keywords="try error manejo excepciones catch bloque">
+        <h2>
+          <span class="step-number">4</span>
+          Iniciar el manejo de errores con try
+        </h2>
+        <pre><code>try {</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>try / catch</code></h3>
+          <p><strong>Qué es:</strong> <code>try</code> ejecuta código que podría lanzar un error. <code>catch</code> captura ese error.</p>
+          <p><strong>Sintaxis:</strong></p>
+          <pre><code>try {
+  // código que puede fallar
+} catch (error) {
+  // manejar error
+}</code></pre>
+        </div>
+
+        <div class="explanation">
+          Iniciamos un bloque <strong>try</strong>. Todo el código dentro de este bloque será monitoreado. Si algo falla (error de conexión, API caída, etc.), el error será capturado por el bloque <code>catch</code>.
+        </div>
+      </div>
+
+      <div class="step" id="step-5" data-keywords="fetch peticion http api await respuesta request promesa">
+        <h2>
+          <span class="step-number">5</span>
+          Hacer la petición HTTP a la API
+        </h2>
+        <pre><code>const respuesta = await fetch(apiUrl);</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>fetch()</code></h3>
+          <p><strong>Qué es:</strong> Función nativa para hacer peticiones HTTP. Devuelve una promesa.</p>
+          <p><strong>Sintaxis:</strong> <code>fetch(url)</code></p>
+          
+          <h3><i class="fas fa-book-open"></i> <code>await</code></h3>
+          <p><strong>Qué es:</strong> Espera a que una promesa se resuelva. Solo se puede usar dentro de <code>async</code>.</p>
+          <p><strong>Sintaxis:</strong> <code>const resultado = await promesa;</code></p>
+        </div>
+
+        <div class="explanation">
+          Usamos <strong>fetch()</strong> para hacer una petición HTTP a la API. La palabra <strong>await</strong> hace que JavaScript <strong>espere</strong> hasta que la petición se complete. El resultado se guarda en la constante <code>respuesta</code>.
+        </div>
+      </div>
+
+      <div class="step" id="step-6" data-keywords="json transformar parsear respuesta datos await">
+        <h2>
+          <span class="step-number">6</span>
+          Convertir la respuesta a JSON
+        </h2>
+        <pre><code>const resultado = await respuesta.json();</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>.json()</code></h3>
+          <p><strong>Qué es:</strong> Método de la respuesta de <code>fetch</code> que transforma los datos a JSON.</p>
+          <p><strong>Sintaxis:</strong> <code>respuesta.json()</code></p>
+        </div>
+
+        <div class="explanation">
+          Usamos el método <strong>.json()</strong> para transformar la respuesta (que viene en formato texto) a un <strong>objeto JavaScript</strong> que podemos usar. Nuevamente usamos <strong>await</strong> porque esta conversión también toma tiempo.
+        </div>
+      </div>
+
+      <div class="step" id="step-7" data-keywords="results extraer array lista pokemon datos pokeapi">
+        <h2>
+          <span class="step-number">7</span>
+          Extraer la lista de pokémon
+        </h2>
+        <pre><code>const data = resultado.results;</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>results</code> (PokéAPI)</h3>
+          <p><strong>Qué es:</strong> Array de resultados básicos (nombre y URL de detalle).</p>
+          <p><strong>Ejemplo:</strong></p>
+          <pre><code>const data = await respuesta.json();
+const lista = data.results; // [{ name, url }, ...]</code></pre>
+        </div>
+
+        <div class="explanation">
+          Del objeto <code>resultado</code>, extraemos la propiedad <strong>results</strong>, que es un <strong>array</strong> con la lista de pokémon (cada uno tiene un <code>name</code> y una <code>url</code> con más detalles).
+        </div>
+      </div>
+
+      <div class="step" id="step-8" data-keywords="promise all map paralelo fetch detalles imagen sprites array transformar">
+        <h2>
+          <span class="step-number">8</span>
+          Obtener información completa de cada pokémon
+        </h2>
+        <pre><code>const detalles = await Promise.all(
+  data.map(async (p) => {
+    const res = await fetch(p.url);
+    return res.json();
+  })
+        </code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>.map()</code></h3>
+          <p><strong>Qué es:</strong> Método de arrays. Recorre el array y devuelve otro array transformado.</p>
+          <p><strong>Sintaxis:</strong></p>
+          <pre><code>array.map((item, index) => {
+  return itemTransformado;
+});</code></pre>
+          
+          <h3><i class="fas fa-book-open"></i> <code>Promise.all()</code></h3>
+          <p><strong>Qué es:</strong> Ejecuta varias promesas en paralelo y espera a que todas se resuelvan.</p>
+          <p><strong>Sintaxis:</strong> <code>Promise.all([promesa1, promesa2, ...])</code></p>
+        </div>
+
+        <div class="explanation">
+          Usamos <strong>.map()</strong> para recorrer cada pokémon y hacer un nuevo <strong>fetch()</strong> a su URL personal. <strong>Promise.all()</strong> ejecuta todas las peticiones en paralelo y espera a que terminen. Esto es necesario porque la primera petición no incluye las imágenes.
+        </div>
+      </div>
+
+      <div class="step" id="step-9" data-keywords="innerhtml map template string html render mostrar join backticks interpolacion sprites">
+        <h2>
+          <span class="step-number">9</span>
+          Mostrar los pokémon en HTML
+        </h2>
+        <pre><code>app.innerHTML = detalles.map(pokemon => `
+  &lt;div&gt;
+    &lt;h2&gt;${pokemon.name}&lt;/h2&gt;
+    &lt;img src="${pokemon.sprites.front_default}"&gt;
+  &lt;/div&gt;
+`).join('');</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> Template Strings (backticks <code>`</code>)</h3>
+          <p><strong>Qué es:</strong> Strings que permiten interpolar variables con <code>${}</code>.</p>
+          <p><strong>Sintaxis:</strong> <code>`Texto con ${variable} dentro`</code></p>
+          
+          <h3><i class="fas fa-book-open"></i> <code>.join()</code></h3>
+          <p><strong>Qué es:</strong> Une los elementos de un array en un string.</p>
+          <p><strong>Sintaxis:</strong> <code>array.join(separador)</code></p>
+          
+          <h3><i class="fas fa-book-open"></i> <code>.innerHTML</code></h3>
+          <p><strong>Qué es:</strong> Propiedad que establece o devuelve el HTML interno de un elemento.</p>
+          <p><strong>Sintaxis:</strong> <code>element.innerHTML = 'contenido HTML';</code></p>
+          
+          <h3><i class="fas fa-book-open"></i> <code>sprites.front_default</code> (PokéAPI)</h3>
+          <p><strong>Qué es:</strong> Propiedad que contiene la URL del sprite frontal del pokémon.</p>
+          <p><strong>Ejemplo:</strong> <code>pokemon.sprites.front_default</code></p>
+        </div>
+
+        <div class="explanation">
+          Usamos <strong>.map()</strong> para generar HTML dinámicamente con <strong>template strings</strong>, interpolando el nombre y sprite de cada pokémon. <strong>.join('')</strong> une todo en un string y <strong>.innerHTML</strong> lo inserta en el DOM.
+        </div>
+      </div>
+
+      <div class="step" id="step-10" data-keywords="catch error manejo excepciones message console log">
+        <h2>
+          <span class="step-number">10</span>
+          Capturar errores con catch
+        </h2>
+        <pre><code>} catch (error) {
+  console.log(error.message);
+}</code></pre>
+        
+        <div class="definition-box">
+          <h3><i class="fas fa-book-open"></i> <code>error.message</code></h3>
+          <p><strong>Qué es:</strong> Propiedad del objeto Error que contiene el mensaje de error.</p>
+          <p><strong>Uso:</strong> Se utiliza dentro del bloque <code>catch</code> para obtener información sobre el error.</p>
+        </div>
+
+        <div class="explanation">
+          Si algo sale mal en el bloque <code>try</code> (sin internet, API caída, etc.), el código salta al bloque <strong>catch</strong>. Aquí capturamos el <strong>error</strong> y mostramos su mensaje en la consola usando <code>console.log()</code> y la propiedad <strong>error.message</strong>.
+        </div>
+      </div>
+
+      <div class="step" id="step-11" data-keywords="ejecutar llamar invocar funcion obtener data">
+        <h2>
+          <span class="step-number">11</span>
+          Ejecutar la función
+        </h2>
+        <pre><code>obtenerData();</code></pre>
+        <div class="explanation">
+          Finalmente, <strong>llamamos</strong> (ejecutamos) la función <code>obtenerData()</code>. Sin esta línea, la función nunca se ejecutaría y no veríamos nada en pantalla.
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h2><i class="fas fa-bullseye"></i> Resumen</h2>
+        <p>Seleccionamos un contenedor del DOM, hacemos una petición asíncrona a la API, obtenemos detalles completos en paralelo con <code>Promise.all()</code>, generamos HTML dinámico con <code>.map()</code> y lo insertamos con <code>.innerHTML</code>. Todo el proceso está protegido con <code>try/catch</code>.</p>
+      </div>
+
+      <div class="summary-box" style="margin-top: 30px;">
+        <h2>🔑 Conceptos clave</h2>
+        <p><code>const</code> • <code>async/await</code> • <code>fetch()</code> • <code>.json()</code> • <code>Promise.all()</code> • <code>.map()</code> • Template strings • <code>.join()</code> • <code>.innerHTML</code> • <code>try/catch</code> • <code>querySelector()</code></p>
+      </div>
+
+      <div class="summary-box" style="margin-top: 30px;">
+        <h2>💡 Ejemplo: Mostrar solo los primeros 5 pokémon</h2>
+        <p>Si quisieras mostrar solo los primeros 5 pokémon, podrías usar <code>.slice()</code> para limitar el array:</p>
+        <pre><code>const app = document.querySelector('.app');
+
+async function obtenerData() {
+  const apiUrl = 'https://pokeapi.co/api/v2/pokemon/';
+  
+  try {
+    const respuesta = await fetch(apiUrl);
+    const resultado = await respuesta.json();
+    const data = resultado.results; // lista de pokémon
+
+    // 👉 Tomar solo los primeros 5 pokémon
+    const primerosCinco = data.slice(0, 5);
+
+    // obtener datos completos (incluye imagen)
+    const detalles = await Promise.all(
+      primerosCinco.map(async (p) => {
+        const res = await fetch(p.url);
+        return res.json();
+      })
+    );
+
+    // mostrar en HTML
+    app.innerHTML = detalles.map(pokemon => \`
+      &lt;div&gt;
+        &lt;h2&gt;\${pokemon.name}&lt;/h2&gt;
+        &lt;img src="\${pokemon.sprites.front_default}"&gt;
+      &lt;/div&gt;
+    \`).join('');
+
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+obtenerData();</code></pre>
+        <p><strong>¿Qué cambió?</strong> Agregamos <code>const primerosCinco = data.slice(0, 5);</code> para crear un nuevo array con solo los primeros 5 elementos, y luego usamos ese array en lugar de <code>data</code>.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
